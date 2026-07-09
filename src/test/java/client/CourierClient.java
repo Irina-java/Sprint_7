@@ -10,7 +10,7 @@ public class CourierClient {
 
     private static final String BASE_URI = "https://qa-scooter.praktikum-services.ru";
 
-    @Step
+    @Step("Создание курьера")
     public Response create(Courier courier) {
         return given()
                 .header("Content-type", "application/json")
@@ -19,7 +19,7 @@ public class CourierClient {
                 .post(BASE_URI + "/api/v1/courier");
     }
 
-    @Step
+    @Step("Авторизация курьера")
     public Response login(Credentials credentials) {
         return given()
                 .header("Content-type", "application/json")
@@ -28,14 +28,14 @@ public class CourierClient {
                 .post(BASE_URI + "/api/v1/courier/login");
     }
 
-    @Step
+    @Step("Удаление курьера по id")
     public Response delete(int id) {
         return given()
                 .header("Content-type", "application/json")
                 .when()
                 .delete(BASE_URI + "/api/v1/courier/" + id);
     }
-@Step
+@Step("Удаление курьера без id")
     public  Response deleteWithoutId() {
         return given()
                 .header("Content-type", "application/json")

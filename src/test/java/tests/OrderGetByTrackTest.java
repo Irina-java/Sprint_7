@@ -6,9 +6,14 @@ import model.Order;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import io.qameta.allure.Description;
+import io.qameta.allure.junit4.DisplayName;
+import org.apache.http.HttpStatus;
 
 public class OrderGetByTrackTest {
 
+    @DisplayName("Получение заказа по треку")
+    @Description("Проверяем, что по номеру трека можно получить объект заказа")
     @Test
     public void getOrderByTrackReturnsOrder() {
         // Проверка:
@@ -21,10 +26,12 @@ public class OrderGetByTrackTest {
         int track = createResponse.path("track");
 
         Response response = orderClient.getOrderByTrack(track);
-        assertEquals(200, response.statusCode());
+        assertEquals(HttpStatus.SC_OK, response.statusCode());
         assertNotNull(response.path("order"));
     }
 
+    @DisplayName("Нельзя получить заказ без трека")
+    @Description("Проверяем, что запрос без номера трека возвращает ошибку")
     @Test
     public void getOrderWithoutTrackReturnsError() {
         // Проверка:
@@ -33,9 +40,12 @@ public class OrderGetByTrackTest {
         OrderClient orderClient = new OrderClient();
 
         Response response = orderClient.getOrderWithoutTrack();
-        assertEquals(400, response.statusCode());
+        assertEquals(HttpStatus.SC_BAD_REQUEST, response.statusCode());
+        assertEquals("Недостаточно данных для поиска", response.path("message"));
     }
 
+    @DisplayName("Нелья получить заказ по несуществующему треку")
+    @Description("Проверяем, что заказ с несуществующим номером трка возвращает ошибку")
     @Test
     public void getOrderNonexistentTrackReturnsError() {
         // Проверка:
@@ -43,6 +53,7 @@ public class OrderGetByTrackTest {
         OrderClient orderClient = new OrderClient();
 
         Response response = orderClient.getOrderByNonexistentTack(999999999);
-        assertEquals(404, response.statusCode());
+        assertEquals(HttpStatus.SC_NOT_FOUND, response.statusCode());
+        assertEquals("Заказ не найден", response.path("message"));
     }
 }

@@ -8,6 +8,9 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import io.qameta.allure.Description;
+import io.qameta.allure.junit4.DisplayName;
+import org.apache.http.HttpStatus;
 
 @RunWith(Parameterized.class)
 
@@ -26,13 +29,16 @@ public class OrderCreateTest {
                     {new String[]{}},
             };
         }
+
+        @DisplayName("Создание заказа")
+        @Description("Проверяем, что заказуспешно создается для всех вариантов выбора цвета и возвращается track")
             @Test
                     public void orderCanBeCreated() {
                 Order order = new Order("Ирина", "Иванова", "ул. Ленина, 1", 4, "89999999999", 5, "2025-07-07", "Комментарий", color);
                 OrderClient orderClient = new OrderClient();
 
                 Response response = orderClient.create(order);
-                assertEquals(201, response.statusCode());
+                assertEquals(HttpStatus.SC_CREATED, response.statusCode());
                 assertNotNull(response.path("track"));
             }
 
